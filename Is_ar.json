@@ -4,7 +4,7 @@
     {
       "parameters": {
         "method": "POST",
-        "url": "http://77.67.89.207:8080/report/csv",
+        "url": "http://92.255.174.57:8080/report/csv",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -26,10 +26,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        1472,
-        480
+        1072,
+        320
       ],
-      "id": "0b7636fd-6f45-46d6-8141-badab9909dc2",
+      "id": "e32ce9a9-df20-4009-9122-9af390d0c9c0",
       "name": "Отправка в Report API"
     },
     {
@@ -37,16 +37,16 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        0
+        -400,
+        -160
       ],
-      "id": "503668a6-e83e-4e19-9724-e57d9f7487de",
+      "id": "35c5aa23-df15-41b6-a4b0-e5f5de86fa81",
       "name": "Запуск"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "http://77.67.89.207:8080/auth/token",
+        "url": "http://92.255.174.57:8080/auth/token",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ username: \"student15\", password: \"r{t7.hK..r0D\" }) }}",
@@ -55,15 +55,15 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        224,
-        0
+        -176,
+        -160
       ],
-      "id": "309127e2-875d-40c8-9f6e-6127faf0935a",
+      "id": "b1947383-eef4-474c-8f69-5ebe32a75790",
       "name": "Авторизация"
     },
     {
       "parameters": {
-        "url": "http://77.67.89.207:8080/cms/spares",
+        "url": "http://92.255.174.57:8080/cms/spares",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpBasicAuth",
         "options": {
@@ -91,10 +91,10 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
       "position": [
-        448,
-        0
+        48,
+        -160
       ],
-      "id": "a7b3f3cf-c78b-4f63-beb1-8af5dc470dc1",
+      "id": "9d71359c-9458-4690-a05c-f7222aec2f71",
       "name": "CMS",
       "executeOnce": true,
       "credentials": {
@@ -113,10 +113,10 @@
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.7,
       "position": [
-        448,
-        240
+        48,
+        80
       ],
-      "id": "758a5395-acbf-4b36-afa5-24e81eec144a",
+      "id": "591a8444-3454-4b52-9438-983ac60133f1",
       "name": "Чтение БД",
       "executeOnce": true,
       "alwaysOutputData": true,
@@ -134,25 +134,25 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        656,
-        240
+        256,
+        80
       ],
-      "id": "c1da4d05-e548-42ad-87eb-640acf95c31d",
+      "id": "9e90be31-1a43-4a17-b0aa-6210ca7ff3e2",
       "name": "Синхронизация CMS и БД"
     },
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT \n  id AS \"spareCode\", \n  name AS \"spareName\", \n  COALESCE(description, '') AS \"spareDescription\", \n  COALESCE(type, '') AS \"spareType\", \n  COALESCE(status, '') AS \"spareStatus\", \n  trim_scale(price)::text AS \"price\", \n  quantity AS \"quantity\", \n  COALESCE(updated_at, '') AS \"updatedAt\" \nFROM spares_history \nWHERE is_deleted = FALSE \nORDER BY id;",
+        "query": "SELECT \n  id AS \"spareCode\", \n  name AS \"spareName\", \n  COALESCE(description, '') AS \"spareDescription\", \n  COALESCE(type, '') AS \"spareType\", \n  COALESCE(status, '') AS \"spareStatus\", \n  trim_scale(price)::text AS \"price\", \n  quantity AS \"quantity\", \n  COALESCE(updated_at, '') AS \"updatedAt\" \nFROM spares_history  \nORDER BY id;",
         "options": {}
       },
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.7,
       "position": [
-        1072,
-        240
+        672,
+        80
       ],
-      "id": "95639937-5b53-46bd-b931-52e4e8864034",
+      "id": "fc85b44d-345f-41ab-a66f-6cc6e1023202",
       "name": "Выборка активных записей",
       "executeOnce": true,
       "credentials": {
@@ -169,10 +169,10 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1072,
-        480
+        672,
+        320
       ],
-      "id": "49daaa8c-dfd8-4fd6-aefd-16d9bf6b2ec0",
+      "id": "851512c8-8e1d-430b-af60-3b5784e8e303",
       "name": "Форматирование в CSV"
     },
     {
@@ -188,10 +188,10 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        1280,
-        480
+        880,
+        320
       ],
-      "id": "1dc0c5d6-ade0-491c-9e55-ad77fc3fa544",
+      "id": "bd01b0ea-6d0b-4044-a754-c006d08b9731",
       "name": "Конвертация в файл CSV"
     },
     {
@@ -199,16 +199,16 @@
         "operation": "executeQuery",
         "query": "INSERT INTO spares_history (id, name, description, type, status, price, quantity, updated_at, last_synced_at, is_deleted) \nSELECT src.\"spareCode\", src.\"spareName\", src.\"spareDescription\", src.\"spareType\", src.\"spareStatus\", src.\"price\", src.\"quantity\", src.\"updatedAt\", NOW(), FALSE \nFROM jsonb_to_recordset($1::jsonb -> 'insert') AS src(\"spareCode\" text, \"spareName\" text, \"spareDescription\" text, \"spareType\" text, \"spareStatus\" text, \"price\" numeric, \"quantity\" integer, \"updatedAt\" text) \nON CONFLICT (id) DO NOTHING;\n\nUPDATE spares_history AS target \nSET \n  name = payload.\"spareName\", \n  description = payload.\"spareDescription\", \n  type = payload.\"spareType\", \n  status = payload.\"spareStatus\", \n  price = payload.\"price\", \n  quantity = payload.\"quantity\", \n  updated_at = payload.\"updatedAt\", \n  last_synced_at = NOW(), \n  is_deleted = FALSE, \n  deleted_at = NULL \nFROM jsonb_to_recordset($1::jsonb -> 'update') AS payload(\"spareCode\" text, \"spareName\" text, \"spareDescription\" text, \"spareType\" text, \"spareStatus\" text, \"price\" numeric, \"quantity\" integer, \"updatedAt\" text) \nWHERE target.id = payload.\"spareCode\";\n\nUPDATE spares_history \nSET is_deleted = TRUE, deleted_at = NOW() \nWHERE is_deleted = FALSE AND id IN (SELECT jsonb_array_elements_text($1::jsonb -> 'delete'));",
         "options": {
-          "queryReplacement": "={{ JSON.stringify($('Синхронизация CMS и БД').first().json.insert) }}"
+          "queryReplacement": "={{ JSON.stringify($('Синхронизация CMS и БД').first().json) }}"
         }
       },
       "type": "n8n-nodes-base.postgres",
       "typeVersion": 2.7,
       "position": [
-        864,
-        240
+        464,
+        80
       ],
-      "id": "36a2a139-cc7e-40b3-af19-bf596b34ad33",
+      "id": "28620c28-81c6-490f-a26a-9161ee4e3a85",
       "name": "Актуализация БД",
       "alwaysOutputData": true,
       "credentials": {
@@ -327,12 +327,11 @@
     "binaryMode": "separate",
     "availableInMCP": true
   },
-  "versionId": "a13c5813-f723-4650-a16b-0d217236da87",
+  "versionId": "6dad3a42-82e0-4480-87de-c3ac43a1fb37",
   "meta": {
-    "templateCredsSetupCompleted": true,
     "instanceId": "d7ec3ef5ea116e37121b3ac15c2948cfbe81ef6dde9f16f49f59664b42f95e99"
   },
   "nodeGroups": [],
-  "id": "qmubjtXGLc6Ss07N",
+  "id": "6sUypzoEo9XZBMZM",
   "tags": []
 }
